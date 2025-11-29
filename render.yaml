@@ -1,0 +1,9 @@
+# Render 静态网站配置（可选）
+# 如果使用GitHub自动部署，这个文件不是必需的
+services:
+  - type: web
+    name: wedding-invitation
+    env: static
+    buildCommand: ""
+    staticPublishPath: .
+

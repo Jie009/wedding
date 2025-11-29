@@ -1,0 +1,10 @@
+# 忽略不需要上传的文件
+.DS_Store
+Thumbs.db
+*.log
+node_modules/
+.env
+.env.local
+
+# 保留所有资源文件（图片、音频等）
+
