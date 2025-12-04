@@ -1367,46 +1367,10 @@
           observer.observe(el);
         });
 
-      // Music + Auto Scroll Control
+      // Music + Hero Start Control
       const musicBtn = document.getElementById("musicBtn");
       const bgMusic = document.getElementById("bgMusic");
       const heroStartBtn = document.getElementById("heroStartBtn");
-
-      let isAutoScrolling = false;
-      let autoScrollId = null;
-
-      const startAutoScroll = () => {
-        // 从页面顶部开始
-        window.scrollTo(0, 0.01);
-
-        const scrollHeight =
-          document.documentElement.scrollHeight - window.innerHeight;
-        if (scrollHeight <= 0) return;
-
-        const duration = 40000; // 整页滚完大约 40 秒
-        const startTime = performance.now();
-        isAutoScrolling = true;
-
-        const step = (now) => {
-          if (!isAutoScrolling) return;
-
-          const progress = Math.min((now - startTime) / duration, 1);
-          const y = scrollHeight * progress;
-          window.scrollTo(0, y);
-
-          if (progress < 1) {
-            autoScrollId = requestAnimationFrame(step);
-          }
-        };
-
-        autoScrollId = requestAnimationFrame(step);
-      };
-
-      const stopAutoScroll = () => {
-        if (!isAutoScrolling) return;
-        isAutoScrolling = false;
-        if (autoScrollId) cancelAnimationFrame(autoScrollId);
-      };
 
       const startExperience = () => {
         // 允许用户滚动
@@ -1420,14 +1384,6 @@
           .catch((err) => {
             console.log("Play failed:", err);
           });
-
-        // 开始自动滚动
-        startAutoScroll();
-
-        // 用户后续交互就停止自动滚动
-        ["wheel", "touchstart", "mousedown", "keydown"].forEach((evt) => {
-          window.addEventListener(evt, stopAutoScroll, { once: true });
-        });
       };
 
       if (heroStartBtn) {
