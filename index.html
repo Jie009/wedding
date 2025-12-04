@@ -40,6 +40,11 @@
         overflow-x: hidden;
       }
 
+      body.lock-scroll {
+        overflow: hidden;
+        height: 100vh;
+      }
+
       h1,
       h2,
       h3 {
@@ -131,10 +136,40 @@
         font-weight: 300;
       }
 
+      .hero-start-btn {
+        margin-top: 2.5rem;
+        padding: 0.8rem 2.6rem;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.8);
+        background: rgba(255, 255, 255, 0.1);
+        color: #fff;
+        font-size: 0.9rem;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        cursor: pointer;
+        backdrop-filter: blur(4px);
+        animation: pulse 1.8s ease-in-out infinite;
+      }
+
+      .hero-start-btn:active {
+        transform: scale(0.97);
+      }
+
+      @keyframes pulse {
+        0% {
+          box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.4);
+        }
+        70% {
+          box-shadow: 0 0 0 12px rgba(255, 255, 255, 0);
+        }
+        100% {
+          box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
+        }
+      }
+
       /* Section Styles */
       .section {
         padding: clamp(3rem, 6vw, 5rem) 0;
-        background: linear-gradient(180deg, #fefaf7 0%, #faf5f0 100%);
         width: 100%;
       }
 
@@ -144,18 +179,10 @@
         padding: 0 clamp(1.5rem, 3vw, 2rem);
       }
 
-      .section--dark {
-        background: linear-gradient(
-          180deg,
-          #f8f3ed 0%,
-          #f5ebe0 50%,
-          #ede0d4 100%
-        );
-      }
-
       .section--full {
         max-width: 100%;
-        padding: 0;
+        padding-top: clamp(3rem, 6vw, 5rem);
+        padding-bottom: clamp(3rem, 6vw, 5rem);
       }
 
       .section__header {
@@ -204,74 +231,86 @@
 
       /* Couple Section */
       .couple {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 0;
-        min-height: 600px;
-      }
-
-      .couple__person {
-        position: relative;
-        overflow: hidden;
-        padding: clamp(3rem, 5vw, 4rem) clamp(2rem, 4vw, 3rem);
         display: flex;
         flex-direction: column;
+        gap: 2.2rem;
+        align-items: center;
+      }
+
+      .couple-row {
+        display: flex;
         align-items: center;
         justify-content: center;
-        text-align: center;
+        gap: 1.8rem;
+        width: 100%;
+        max-width: 900px;
       }
 
-      .couple__person--bride {
-        background: linear-gradient(135deg, #f8f3ed 0%, #f5ebe0 100%);
+      .couple-row--groom {
+        justify-content: flex-end;
       }
 
-      .couple__person--groom {
-        background: linear-gradient(135deg, #ede0d4 0%, #e6d5c3 100%);
+      .couple-row--bride {
+        justify-content: flex-start;
       }
 
-      .couple__photo {
-        width: clamp(180px, 25vw, 250px);
-        height: clamp(180px, 25vw, 250px);
-        border-radius: 50%;
-        object-fit: cover;
-        margin-bottom: 2rem;
-        border: 4px solid var(--primary);
-        box-shadow: 0 20px 60px rgba(160, 121, 73, 0.25);
+      .couple-photo-wrap {
+        position: relative;
+        width: 52vw;
+        max-width: 260px;
       }
 
-      .couple__divider {
-        width: 60px;
-        height: 2px;
-        background: var(--accent);
-        margin: 1.5rem 0;
+      .couple-photo-img {
+        width: 100%;
+        display: block;
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
       }
 
-      .couple__name {
-        font-size: clamp(1.5rem, 3vw, 2rem);
-        margin-bottom: 0.5rem;
-        color: var(--primary);
-      }
-
-      .couple__name-en {
-        font-size: clamp(1.1rem, 2.2vw, 1.3rem);
-        color: var(--text-light);
-        margin-bottom: 1.5rem;
-        font-family: "Playfair Display", serif;
-      }
-
-      .couple__desc {
-        font-size: clamp(0.9rem, 1.8vw, 1rem);
-        color: var(--text-light);
-        line-height: 1.8;
-        max-width: 300px;
-      }
-
-      .couple__poem {
-        margin-top: 2rem;
-        font-size: clamp(0.85rem, 1.6vw, 0.95rem);
-        font-style: italic;
-        color: var(--text-light);
+      .couple-name-overlay {
+        position: absolute;
+        bottom: 1.8rem;
+        left: 50%;
+        transform: translateX(-50%);
         font-family: "Noto Serif SC", serif;
+        font-size: 1rem;
+        letter-spacing: 0.3em;
+        color: #fdf5ec;
+        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+      }
+
+      .couple-side-text,
+      .couple-role-text {
+        writing-mode: vertical-rl;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 60px;
+      }
+
+      .couple-side-text {
+        font-family: "Noto Serif SC", serif;
+        font-size: 0.9rem;
+        color: var(--text);
+        letter-spacing: 0.2em;
+        line-height: 1.8;
+      }
+
+      .couple-role-text {
+        font-family: "Playfair Display", serif;
+        letter-spacing: 0.45em;
+        font-size: 1.2rem;
+        color: #b28a5c;
+      }
+
+      @media (min-width: 768px) {
+        .couple-photo-wrap {
+          width: 40vw;
+          max-width: 320px;
+        }
+
+        .couple-role-text {
+          font-size: 1.4rem;
+        }
       }
 
       /* Story Section */
@@ -287,6 +326,115 @@
         color: var(--text);
         margin-bottom: 4rem;
         font-weight: 300;
+      }
+
+      /* Date Section (Calendar) */
+      .date-section {
+        padding: clamp(3rem, 6vw, 4.5rem) clamp(2rem, 5vw, 3rem);
+        text-align: center;
+      }
+
+      .date-section__symbol {
+        font-size: clamp(4.5rem, 11vw, 6.2rem);
+        font-family: "Noto Serif SC", serif;
+        font-weight: 700;
+        letter-spacing: 0.2em;
+        line-height: 1;
+        background: linear-gradient(180deg, #d03a33 0%, #8a1410 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        text-shadow: 0 8px 18px rgba(139, 9, 0, 0.3);
+        margin-bottom: 1.5rem;
+      }
+
+      .date-section__info-line {
+        font-family: "Noto Serif SC", serif;
+        font-size: clamp(0.95rem, 2vw, 1.1rem);
+        color: var(--text);
+        margin-bottom: 0.3rem;
+      }
+
+      .date-section__time {
+        margin-top: 0.8rem;
+        font-family: "Playfair Display", serif;
+        font-size: clamp(1rem, 2.4vw, 1.3rem);
+        letter-spacing: 0.08em;
+        color: var(--text);
+      }
+
+      .date-section__month {
+        margin-top: 2.2rem;
+        font-size: clamp(1.6rem, 4vw, 2.1rem);
+        color: var(--primary);
+        letter-spacing: 0.1em;
+      }
+
+      .date-section__calendar {
+        max-width: 320px;
+        margin: 1.5rem auto 0;
+      }
+
+      .date-section__week,
+      .date-section__days {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 0.25rem;
+        font-family: "Noto Sans SC", sans-serif;
+        font-size: 0.75rem;
+      }
+
+      .date-section__week-day {
+        color: var(--text-light);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+
+      .date-section__day {
+        padding: 0.4rem 0;
+        color: var(--text);
+      }
+
+      .date-section__day--empty {
+        visibility: hidden;
+      }
+
+      .date-section__day--active {
+        position: relative;
+        color: #fff;
+        font-weight: 600;
+      }
+
+      .date-section__day--active::before {
+        content: "";
+        position: absolute;
+        inset: 0.05rem;
+        margin: auto;
+        width: 1.8rem;
+        height: 1.8rem;
+        border-radius: 999px;
+        background: #b2342b;
+        z-index: -1;
+      }
+
+      @media (max-width: 768px) {
+        .date-section {
+          padding: 2.5rem 1.5rem 3rem;
+        }
+
+        .date-section__calendar {
+          max-width: 280px;
+        }
+
+        .date-section__week,
+        .date-section__days {
+          gap: 0.15rem;
+        }
+
+        .date-section__day--active::before {
+          width: 1.6rem;
+          height: 1.6rem;
+        }
       }
 
       .timeline {
@@ -338,238 +486,71 @@
         line-height: 1.8;
       }
 
-      /* Romantic Photo Layout */
-      .romantic-photos {
+      /* Romantic + Love Story Collage */
+      .romantic-story {
         position: relative;
-        padding: clamp(4rem, 8vw, 6rem) clamp(2rem, 5vw, 4rem);
-        background: linear-gradient(
-          180deg,
-          #faf5f0 0%,
-          #f8f3ed 50%,
-          #f5ebe0 100%
-        );
-        min-height: 80vh;
-        display: flex;
-        align-items: center;
-        justify-content: center;
+        padding: clamp(3rem, 6vw, 4rem) clamp(2rem, 5vw, 4rem);
       }
 
-      .romantic-photos__container {
-        position: relative;
-        max-width: 1000px;
-        width: 100%;
-        display: grid;
-        grid-template-columns: 1.5fr 1fr;
-        gap: 2rem;
-        align-items: start;
-      }
-
-      .romantic-photo {
-        position: relative;
-        overflow: hidden;
-        border-radius: 16px;
-        box-shadow: 0 15px 40px rgba(160, 121, 73, 0.2);
-        transition: transform 0.4s ease;
-      }
-
-      .romantic-photo:hover {
-        transform: translateY(-5px);
-      }
-
-      .romantic-photo--large {
-        aspect-ratio: 4/5;
-        max-width: 100%;
-      }
-
-      .romantic-photo--small {
-        aspect-ratio: 3/4;
-        margin-top: 3rem;
-      }
-
-      .romantic-photo img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-      }
-
-      .romantic-photo__overlay {
-        position: absolute;
-        bottom: 0;
-        left: 0;
-        right: 0;
-        padding: clamp(1.5rem, 3vw, 2.5rem);
-        background: linear-gradient(
-          to top,
-          rgba(0, 0, 0, 0.7) 0%,
-          rgba(0, 0, 0, 0.4) 50%,
-          transparent 100%
-        );
-        color: #fff;
-      }
-
-      .romantic-photo__title {
-        font-size: clamp(1.2rem, 2.5vw, 1.8rem);
-        font-family: "Noto Serif SC", serif;
-        font-weight: 600;
-        margin-bottom: 0.4rem;
-        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
-      }
-
-      .romantic-photo__subtitle {
-        font-size: clamp(0.75rem, 1.5vw, 0.95rem);
-        font-family: "Playfair Display", serif;
-        font-style: italic;
-        opacity: 0.95;
-        margin-bottom: 0.6rem;
-      }
-
-      .romantic-photo__quote {
-        font-size: clamp(0.65rem, 1.2vw, 0.85rem);
-        line-height: 1.5;
-        opacity: 0.85;
-        font-weight: 300;
-      }
-
-      .romantic-photos__text {
-        position: absolute;
-        color: var(--primary);
+      .romantic-story__text {
+        max-width: 900px;
+        margin: 0 auto 2rem;
+        text-align: center;
         font-family: "Noto Serif SC", serif;
         font-size: clamp(1rem, 2vw, 1.3rem);
-        line-height: 1.8;
-        z-index: 10;
-      }
-
-      .romantic-photos__text--top-right {
-        top: 2rem;
-        right: 2rem;
-        text-align: right;
-      }
-
-      .romantic-photos__text--bottom-left {
-        bottom: 2rem;
-        left: 2rem;
-        text-align: left;
-      }
-
-      .romantic-photos__text-line {
-        display: block;
-        margin-bottom: 0.5rem;
-      }
-
-      .romantic-photos__text-line::before {
-        content: ">>>";
-        margin-right: 0.5rem;
-        opacity: 0.6;
-      }
-
-      /* Love Story Photo Layout */
-      .love-story {
-        position: relative;
-        padding: clamp(4rem, 8vw, 6rem) clamp(2rem, 5vw, 4rem);
-        background: linear-gradient(180deg, #f5ebe0 0%, #f8f3ed 100%);
-        min-height: auto;
-      }
-
-      .love-story__text-section {
-        max-width: 1000px;
-        margin: 0 auto 4rem;
-        text-align: center;
-        padding: 0 clamp(2rem, 5vw, 4rem);
-      }
-
-      .love-story__text {
-        font-family: "Noto Serif SC", serif;
-        font-size: clamp(1.1rem, 2.2vw, 1.4rem);
         color: var(--text);
         line-height: 2;
         font-weight: 400;
       }
 
-      .love-story__photos {
-        max-width: 1200px;
+      .romantic-story__grid {
+        max-width: 900px;
         margin: 0 auto;
         display: grid;
-        grid-template-columns: 1.8fr 1fr;
-        gap: 2rem;
-        align-items: start;
-        position: relative;
+        grid-template-columns: 2fr 1.3fr;
+        height: 150vh; /* 桌面端：四图总高度占屏幕 150% */
+        grid-auto-rows: calc(150vh / 3);
+        gap: 0.75rem;
       }
 
-      .love-story__photo {
+      .romantic-story__item {
         position: relative;
         overflow: hidden;
-        border-radius: 16px;
-        box-shadow: 0 15px 40px rgba(160, 121, 73, 0.2);
-        transition: transform 0.4s ease;
+        box-shadow: 0 12px 35px rgba(0, 0, 0, 0.18);
       }
 
-      .love-story__photo:hover {
-        transform: translateY(-5px);
-      }
-
-      .love-story__photo--large {
-        aspect-ratio: 4/5;
-      }
-
-      .love-story__photo--small {
-        aspect-ratio: 3/4;
-        margin-top: -8rem;
-      }
-
-      .love-story__photo img {
+      .romantic-story__item img {
         width: 100%;
         height: 100%;
         object-fit: cover;
+        display: block;
       }
 
-      .love-story__photo-overlay {
-        position: absolute;
-        bottom: 1.5rem;
-        right: 1.5rem;
-        color: #fff;
-        text-align: right;
-        max-width: 60%;
+      .romantic-story__item--large {
+        grid-row: span 2;
       }
 
-      .love-story__photo-quote {
-        font-family: "Playfair Display", serif;
-        font-size: clamp(0.7rem, 1.3vw, 0.9rem);
-        font-style: italic;
-        line-height: 1.6;
-        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
-        background: rgba(0, 0, 0, 0.3);
-        padding: 0.8rem 1rem;
-        border-radius: 8px;
-        backdrop-filter: blur(4px);
+      .romantic-story__item--wide {
+        grid-column: span 2;
+        min-height: 160px;
       }
 
       @media (max-width: 768px) {
-        .love-story__text-section {
-          margin-bottom: 3rem;
+        .romantic-story {
+          padding: 1.5rem 1rem;
         }
 
-        .love-story__text {
-          font-size: 1rem;
+        .romantic-story__text {
+          margin-bottom: 1.5rem;
+          font-size: 0.9rem;
+          line-height: 1.6;
         }
 
-        .love-story__photos {
-          grid-template-columns: 1fr;
-          gap: 1.5rem;
-        }
-
-        .love-story__photo--small {
-          margin-top: 0;
-        }
-
-        .love-story__photo-overlay {
-          bottom: 1rem;
-          right: 1rem;
-          max-width: 80%;
-        }
-
-        .love-story__photo-quote {
-          font-size: 0.65rem;
-          padding: 0.6rem 0.8rem;
+        .romantic-story__grid {
+          grid-template-columns: 1.5fr 1.2fr;
+          height: 100vh; /* 与桌面一致，占屏幕 90% 高度 */
+          grid-auto-rows: calc(100vh / 3);
+          gap: 0.4rem;
         }
       }
 
@@ -680,12 +661,6 @@
       /* Blessing Section */
       .blessing {
         padding: clamp(4rem, 7vw, 6rem) clamp(1.5rem, 3vw, 2rem);
-        background: linear-gradient(
-          180deg,
-          #ede0d4 0%,
-          #f5ebe0 50%,
-          #f8f3ed 100%
-        );
       }
 
       .blessing__container {
@@ -698,11 +673,12 @@
       }
 
       .blessing__image {
-        width: 100%;
+        width: 90%;
         aspect-ratio: 4/5;
         object-fit: cover;
-        border-radius: 16px;
         box-shadow: 0 15px 40px rgba(160, 121, 73, 0.2);
+        display: block;
+        margin: 0 auto;
       }
 
       .blessing__content {
@@ -741,12 +717,6 @@
 
       /* RSVP Section */
       .rsvp {
-        background: linear-gradient(
-          180deg,
-          #f8f3ed 0%,
-          #faf5f0 50%,
-          var(--white) 100%
-        );
         text-align: center;
       }
 
@@ -963,7 +933,7 @@
       }
     </style>
   </head>
-  <body>
+  <body class="lock-scroll">
     <!-- Music Button -->
     <button class="music-btn" id="musicBtn" aria-label="Toggle Music">
       <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -983,10 +953,12 @@
       <img src="source/img5.jpg" alt="Steven & Elaine" class="hero__bg" />
       <div class="hero__overlay"></div>
       <div class="hero__content">
-        <div class="hero__badge">Celebrate Love · 14 Years and Forever</div>
         <h1 class="hero__title">We got Married</h1>
         <p class="hero__subtitle">Steven & Elaine</p>
         <p class="hero__date">18 · 01 · 2026</p>
+        <button class="hero-start-btn" id="heroStartBtn">
+          点击开启我们的婚礼之旅
+        </button>
       </div>
     </section>
 
@@ -1011,34 +983,28 @@
     <!-- Couple Section -->
     <section class="section section--full">
       <div class="couple">
-        <div class="couple__person couple__person--bride">
-          <img src="source/img7.jpg" alt="Elaine" class="couple__photo" />
-          <div class="couple__divider"></div>
-          <h3 class="couple__name">林玗纚</h3>
-          <p class="couple__name-en">Elaine</p>
-          <p class="couple__desc">
-            温柔如水，笑容似花<br />
-            用爱与耐心点亮生活的每个角落
-          </p>
-          <p class="couple__poem">
-            "她的眼中有星辰大海<br />
-            也有岁月静好"
-          </p>
+        <div class="couple-row couple-row--groom">
+          <div class="couple-side-text">
+            为爱承诺<br />
+            此情不渝
+          </div>
+          <div class="couple-role-text">GROOM</div>
+          <div class="couple-photo-wrap">
+            <img src="source/img14.jpg" alt="Steven" class="couple-photo-img" />
+            <div class="couple-name-overlay">邱俍裕</div>
+          </div>
         </div>
-        <div class="couple__person couple__person--groom">
-          <img src="source/img6.jpg" alt="Steven" class="couple__photo" />
-          <div class="couple__divider"></div>
-          <h3 class="couple__name">邱俍裕</h3>
-          <p class="couple__name-en">Steven</p>
-          <p class="couple__desc">
-            坚韧而温柔，细腻而深情<br />
-            用行动守护着心中最珍贵的爱
-          </p>
-          <p class="couple__poem">
-            "我的心<br />
-            如身在旷野的小鸟<br />
-            在你的眼睛里找到了天空"
-          </p>
+
+        <div class="couple-row couple-row--bride">
+          <div class="couple-photo-wrap">
+            <img src="source/img13.jpg" alt="Elaine" class="couple-photo-img" />
+            <div class="couple-name-overlay">林玗纚</div>
+          </div>
+          <div class="couple-role-text">BRIDE</div>
+          <div class="couple-side-text">
+            以爱之名<br />
+            度一生
+          </div>
         </div>
       </div>
     </section>
@@ -1058,7 +1024,7 @@
 
         <div class="timeline">
           <div class="timeline__item">
-            <div class="timeline__year">2012</div>
+            <div class="timeline__year">2011</div>
             <p class="timeline__text">
               缘分悄悄展开序幕，两个名字写在彼此的心里。<br />
               那一年，我们在命运的安排下相遇，开始了这段美好的旅程。
@@ -1089,45 +1055,21 @@
       </div>
     </section>
 
-    <!-- Romantic Photos Section -->
-    <section class="romantic-photos">
-      <div class="romantic-photos__container">
-        <div class="romantic-photo romantic-photo--large">
-          <img src="source/img1.jpg" alt="Love at Sunset" />
-          <div class="romantic-photo__overlay">
-            <div class="romantic-photo__title">爱在黄昏日落时</div>
-            <div class="romantic-photo__subtitle">BEFORE SUNSET</div>
-            <div class="romantic-photo__quote">
-              In the golden hour, our hearts found each other.<br />
-              Every moment with you feels like a beautiful sunset.
-            </div>
-          </div>
+    <!-- Romantic + Love Story Collage -->
+    <section class="romantic-story">
+      <div class="romantic-story__text">伴你到老,和你共度美好。</div>
+      <div class="romantic-story__grid">
+        <div class="romantic-story__item romantic-story__item--large">
+          <img src="source/img1.jpg" alt="Collage 1" />
         </div>
-        <div class="romantic-photo romantic-photo--small">
-          <img src="source/img2.jpg" alt="Together Forever" />
-          <div class="romantic-photo__overlay">
-            <div class="romantic-photo__title">与你共度余生</div>
-            <div class="romantic-photo__subtitle">FOREVER TOGETHER</div>
-            <div class="romantic-photo__quote">
-              Life is a flower of which love is the honey.
-            </div>
-          </div>
+        <div class="romantic-story__item">
+          <img src="source/img2.jpg" alt="Collage 2" />
         </div>
-      </div>
-    </section>
-
-    <!-- Love Story Section -->
-    <section class="love-story">
-      <div class="love-story__text-section">
-        <div class="love-story__text">伴你到老,和你共度美好。</div>
-      </div>
-      <div class="love-story__photos">
-        <div class="love-story__photo love-story__photo--large">
-          <img src="source/img3.jpg" alt="Together Forever" />
+        <div class="romantic-story__item">
+          <img src="source/img3.jpg" alt="Collage 3" />
         </div>
-        <div class="love-story__photo love-story__photo--small">
-          <img src="source/img8.jpg" alt="Love Moment" />
-          <div class="love-story__photo-overlay"></div>
+        <div class="romantic-story__item romantic-story__item--wide">
+          <img src="source/img8.jpg" alt="Collage 4" />
         </div>
       </div>
     </section>
@@ -1161,19 +1103,71 @@
             >开启 Waze 导航 →</a
           >
         </div>
-        <div class="details__card">
-          <div class="details__icon">👔</div>
-          <h3>着装建议 Dress Code</h3>
-          <p>半正式 Semi-Formal</p>
-          <p>建议穿着优雅得体的服装</p>
-          <p>让我们一起打造美好的回忆</p>
+      </div>
+    </section>
+
+    <!-- Date & Calendar Section -->
+    <section class="date-section">
+      <div class="date-section__symbol">囍</div>
+      <div class="date-section__info-line">
+        2026 年 1 月 18 日 &nbsp; 星期日
+      </div>
+      <div class="date-section__info-line">农历 腊月 初九</div>
+      <div class="date-section__time">6:30 pm</div>
+
+      <div class="date-section__month">01 / 18</div>
+
+      <div class="date-section__calendar">
+        <div class="date-section__week">
+          <div class="date-section__week-day">MON</div>
+          <div class="date-section__week-day">TUE</div>
+          <div class="date-section__week-day">WED</div>
+          <div class="date-section__week-day">THU</div>
+          <div class="date-section__week-day">FRI</div>
+          <div class="date-section__week-day">SAT</div>
+          <div class="date-section__week-day">SUN</div>
         </div>
-        <div class="details__card">
-          <div class="details__icon">💝</div>
-          <h3>温馨提示 Kind Reminder</h3>
-          <p>请提前填写出席回执</p>
-          <p>如有特殊饮食需求请告知</p>
-          <p>期待您的光临与祝福</p>
+        <div class="date-section__days">
+          <!-- January 2026: 1st is Thursday, so first 3 are empty (Mon-Wed) -->
+          <div class="date-section__day date-section__day--empty"></div>
+          <div class="date-section__day date-section__day--empty"></div>
+          <div class="date-section__day date-section__day--empty"></div>
+          <div class="date-section__day">1</div>
+          <div class="date-section__day">2</div>
+          <div class="date-section__day">3</div>
+          <div class="date-section__day">4</div>
+
+          <div class="date-section__day">5</div>
+          <div class="date-section__day">6</div>
+          <div class="date-section__day">7</div>
+          <div class="date-section__day">8</div>
+          <div class="date-section__day">9</div>
+          <div class="date-section__day">10</div>
+          <div class="date-section__day">11</div>
+
+          <div class="date-section__day">12</div>
+          <div class="date-section__day">13</div>
+          <div class="date-section__day">14</div>
+          <div class="date-section__day">15</div>
+          <div class="date-section__day">16</div>
+          <div class="date-section__day">17</div>
+          <div class="date-section__day date-section__day--active">18</div>
+
+          <div class="date-section__day">19</div>
+          <div class="date-section__day">20</div>
+          <div class="date-section__day">21</div>
+          <div class="date-section__day">22</div>
+          <div class="date-section__day">23</div>
+          <div class="date-section__day">24</div>
+          <div class="date-section__day">25</div>
+
+          <div class="date-section__day">26</div>
+          <div class="date-section__day">27</div>
+          <div class="date-section__day">28</div>
+          <div class="date-section__day">29</div>
+          <div class="date-section__day">30</div>
+          <div class="date-section__day date-section__day--empty"></div>
+          <div class="date-section__day date-section__day--empty"></div>
         </div>
       </div>
     </section>
@@ -1288,7 +1282,8 @@
 
     <script>
       // Google Sheets Web App URL - 需要替换为你的Google Apps Script部署后的URL
-      const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbypMUo_5XgfRMayzwrrZot_kaA5X6PFH3pEzHXAQTiQlZQmxUshibhY88NWdeQLfpDI/exec";
+      const GOOGLE_SCRIPT_URL =
+        "https://script.google.com/macros/s/AKfycbypMUo_5XgfRMayzwrrZot_kaA5X6PFH3pEzHXAQTiQlZQmxUshibhY88NWdeQLfpDI/exec";
 
       async function handleSubmit(event) {
         event.preventDefault();
@@ -1372,19 +1367,99 @@
           observer.observe(el);
         });
 
-      // Music Control
+      // Music + Auto Scroll Control
       const musicBtn = document.getElementById("musicBtn");
       const bgMusic = document.getElementById("bgMusic");
+      const heroStartBtn = document.getElementById("heroStartBtn");
 
-      // Auto play music when page loads
-      window.addEventListener("load", () => {
-        bgMusic.play().catch((err) => {
-          console.log("Auto-play prevented:", err);
-          // If auto-play is prevented, user needs to interact first
+      let isAutoScrolling = false;
+      let autoScrollId = null;
+
+      const startAutoScroll = () => {
+        // 从页面顶部开始
+        window.scrollTo(0, 0.01);
+
+        const scrollHeight =
+          document.documentElement.scrollHeight - window.innerHeight;
+        if (scrollHeight <= 0) return;
+
+        const duration = 40000; // 整页滚完大约 40 秒
+        const startTime = performance.now();
+        isAutoScrolling = true;
+
+        const step = (now) => {
+          if (!isAutoScrolling) return;
+
+          const progress = Math.min((now - startTime) / duration, 1);
+          const y = scrollHeight * progress;
+          window.scrollTo(0, y);
+
+          if (progress < 1) {
+            autoScrollId = requestAnimationFrame(step);
+          }
+        };
+
+        autoScrollId = requestAnimationFrame(step);
+      };
+
+      const stopAutoScroll = () => {
+        if (!isAutoScrolling) return;
+        isAutoScrolling = false;
+        if (autoScrollId) cancelAnimationFrame(autoScrollId);
+      };
+
+      const startExperience = () => {
+        // 允许用户滚动
+        document.body.classList.remove("lock-scroll");
+        // 播放音乐（有用户点击，浏览器会允许）
+        bgMusic
+          .play()
+          .then(() => {
+            musicBtn.classList.add("playing");
+          })
+          .catch((err) => {
+            console.log("Play failed:", err);
+          });
+
+        // 开始自动滚动
+        startAutoScroll();
+
+        // 用户后续交互就停止自动滚动
+        ["wheel", "touchstart", "mousedown", "keydown"].forEach((evt) => {
+          window.addEventListener(evt, stopAutoScroll, { once: true });
         });
+      };
+
+      if (heroStartBtn) {
+        heroStartBtn.addEventListener("click", startExperience);
+      }
+
+      // 强制确保页面一开始就在最顶部（多个时机都执行）
+      const forceScrollToTop = () => {
+        window.scrollTo(0, 0);
+        document.documentElement.scrollTop = 0;
+        document.body.scrollTop = 0;
+      };
+
+      // 立即执行一次
+      forceScrollToTop();
+
+      // DOM 加载完成时
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", forceScrollToTop);
+      }
+
+      // 页面完全加载时
+      window.addEventListener("load", forceScrollToTop);
+
+      // 页面可见性变化时也确保在顶部
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) {
+          forceScrollToTop();
+        }
       });
 
-      // Toggle play/pause on button click
+      // Toggle play/pause on music button click
       musicBtn.addEventListener("click", () => {
         if (bgMusic.paused) {
           bgMusic.play();
